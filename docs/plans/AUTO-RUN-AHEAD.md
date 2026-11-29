@@ -107,8 +107,11 @@ as soon as frames start coming in late, and goes back up slowly once the next le
 - [ ] **Where work stopped (2026-11-29 ~03:00):** the auto-ra folder still needs `STEPS.txt`, `SHA256SUMS` and
       `README.md`. The tarball has to be rebuilt if the code changes again; it is a71cde9's.
   - Not run on a Deck yet: that is for the coordinator or the user.
-- [ ] Clean up: `build/auto-ra-*` and `build/deps` in the worktree; the scratchpad's `deck/` (holds copied ROMs,
-      delete it).
+- [ ] To resume: the PR body for when it goes ready is spelunkomp-data `research/auto-ra/PR-READY-BODY.md`. The
+      temporary debug print for the keep-cost question (per-frame host, in-frame board time, per-board-frame time) is
+      `research/auto-ra/dbg.patch`; apply it with `git apply`, and never commit it.
+- [ ] Clean up: `build/auto-ra-*` and `build/deps` in the worktree; the scratchpad's `deck/` folder (with its ROM copies)
+      is already deleted.
 - [ ] After the Deck numbers: revisit the thresholds and the Deck advice in the row's description ("on a Steam Deck
       keep it Off").
 
