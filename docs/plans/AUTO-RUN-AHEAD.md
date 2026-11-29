@@ -39,7 +39,7 @@ as soon as frames start coming in late, and goes back up slowly once the next le
   - The windows are emptied at every change, so each level is judged only on its own frames.
   - A step up that is taken back within 10 s doubles the wait before the next step up: 3 s, then 6, 12, up to 30 s.
   - A minute at one level with no step down sets the wait back to 3 s.
-- **Where the thresholds came from** (`~/code/recomp/spelunkomp-data/research/`):
+- **Where the thresholds came from** (the private research notes, spelunkomp-data `research/`):
   - `deck-perf3/FINDINGS.md` §1: Akai Katana's slow frames on a Steam Deck come in long runs. The runs of busy time are
     up to 2.7 s, and the stretches are 64 to 96 frames over in a row. ddpsdoj never runs more than about 40 ms (two
     frames) over. So 3 late frames within 30 means a stretch has begun, not a stray frame.
@@ -117,7 +117,7 @@ as soon as frames start coming in late, and goes back up slowly once the next le
 From the worktree, with `work/<id>/gen` copied from spelunkomp-pub for the CV1000 games:
 
 ```sh
-ROMS=~/code/recomp/cv1k-roms
+ROMS=<your ROM folder>
 cmake -S . -B build/akatana -G Ninja -DGAME=akatana -DCMAKE_BUILD_TYPE=Release && ninja -j4 -C build/akatana game auto-ahead-test
 build/akatana/auto-ahead-test
 # the forced level cycle and the hash-log test (per-frame --state-log, --sound-log, end state vs RA0 and fixed RA2)
@@ -134,7 +134,7 @@ tools/audit.sh && make check
 tools/release/memcheck.sh mac      # needs the release download, unpacked (docs/RELEASING.md)
 ```
 
-## Deck package (`~/code/recomp/spelunkomp-data/research/auto-ra/`)
+## Deck package (spelunkomp-data `research/auto-ra/`)
 
 - **Contents:**
   - `auto-<commit>.tar.gz`: `Spelunkomp/` with akatana and ddpsdoj (the game programs and headless runners), their
@@ -161,8 +161,8 @@ tools/release/memcheck.sh mac      # needs the release download, unpacked (docs/
     - for Auto, its frames at each level (with over 16.7 ms at each) and its changes, each logged with its reason.
   - The output is `out/auto-summary.txt`, plus one log per run.
 - **How it runs.**
-  - Under `/home/deck/spelunk-test-18/auto-ra`, with its own HOME, settings and saves.
-  - ROMS defaults to `/home/deck/spelunk-test-18/memo-deck/roms`.
+  - Under its own folder on the Deck (`$T/auto-ra`, run-auto.sh's T), with its own HOME, settings and saves.
+  - ROMS defaults to the earlier Deck rounds' ROM folder (run-auto.sh says which).
   - It runs as `systemd-run --user`.
   - The display comes from steam's `/proc/<pid>/environ`. With no display it exits 2 and runs nothing.
   - It holds a background `systemd-inhibit` lock. `SPELUNK_INHIBITED=1` means the caller holds one instead.
